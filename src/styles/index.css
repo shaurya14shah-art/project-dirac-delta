@@ -1,0 +1,328 @@
+/**
+ * Project Dirac-Delta Base Layout
+ * index.css - v45.0 THREE-LAYER DESIGN TOKEN ARCHITECTURE
+ * Primitive → Semantic → Component tokens (per SKILL-5 spec)
+ */
+
+:root {
+  /* ═══════════════════════════════════════════════════════════════
+     LAYER 1: PRIMITIVE TOKENS — Raw values, never used in components
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* Color Primitives - Quotidian Monochrome */
+  --p-black: #030303;
+  --p-gray-950: #0a0a0a;
+  --p-gray-900: #141414;
+  --p-gray-800: #1a1a1a;
+  --p-gray-700: #2a2a2a;
+  --p-gray-600: #3a3a3a;
+  --p-gray-500: #555555;
+  --p-gray-400: #888888;
+  --p-gray-300: #a0a0a0;
+  --p-gray-200: #c0c0c0;
+  --p-gray-100: #e0e0e0;
+  --p-white: #ffffff;
+
+  --p-red-500: #ef4444;
+  --p-green-500: #22c55e;
+  --p-amber-500: #f59e0b;
+
+  /* Glassmorphism Primitives */
+  --p-glass-bg: rgba(10, 10, 10, 0.7);
+  --p-glass-border: rgba(255, 255, 255, 0.08);
+  --p-glass-card-bg: rgba(25, 25, 25, 0.4);
+
+  /* Spacing Primitives (Dense dashboard scale: 8-32px) */
+  --p-space-2xs: 2px;
+  --p-space-xs: 4px;
+  --p-space-sm: 8px;
+  --p-space-md: 12px;
+  --p-space-lg: 16px;
+  --p-space-xl: 20px;
+  --p-space-2xl: 24px;
+  --p-space-3xl: 32px;
+  --p-space-4xl: 48px;
+
+  /* Radius Primitives */
+  --p-radius-xs: 2px;
+  --p-radius-sm: 4px;
+  --p-radius-md: 8px;
+  --p-radius-lg: 12px;
+  --p-radius-xl: 16px;
+  --p-radius-pill: 100px;
+
+  /* Typography Primitives - All Outfit */
+  --p-font-heading: 'Outfit', sans-serif;
+  --p-font-body: 'Outfit', sans-serif;
+  --p-font-mono: 'JetBrains Mono', monospace;
+  --p-font-data: 'Outfit', sans-serif;
+
+  --p-text-2xs: 0.625rem;  /* 10px */
+  --p-text-xs: 0.75rem;    /* 12px */
+  --p-text-sm: 0.85rem;    /* ~14px */
+  --p-text-base: 1rem;     /* 16px */
+  --p-text-md: 1.1rem;     /* ~18px */
+  --p-text-lg: 1.25rem;    /* 20px */
+  --p-text-xl: 1.5rem;     /* 24px */
+  --p-text-2xl: 2rem;      /* 32px */
+
+  /* Duration Primitives */
+  --p-duration-fast: 150ms;
+  --p-duration-normal: 250ms;
+  --p-duration-slow: 400ms;
+  --p-ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --p-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ═══════════════════════════════════════════════════════════════
+     LAYER 2: SEMANTIC TOKENS — Purpose aliases
+     ═══════════════════════════════════════════════════════════════ */
+
+  --color-bg: var(--p-black);
+  --color-bg-deep: var(--p-black);
+  --color-surface: var(--p-gray-950);
+  --color-surface-raised: var(--p-gray-900);
+
+  --color-primary: var(--p-white);
+  --color-primary-hover: var(--p-gray-200);
+  --color-primary-dim: rgba(255, 255, 255, 0.1);
+  --color-primary-glow: rgba(255, 255, 255, 0.2);
+
+  --color-accent: var(--p-gray-400);
+  --color-accent-hover: var(--p-white);
+  --color-accent-dim: rgba(255, 255, 255, 0.05);
+
+  --color-warning: var(--p-amber-500);
+  --color-danger: var(--p-red-500);
+  --color-success: var(--p-green-500);
+
+  --color-text: var(--p-gray-100);
+  --color-text-secondary: var(--p-gray-300);
+  --color-text-muted: var(--p-gray-400);
+  --color-text-dim: var(--p-gray-500);
+
+  --color-border: var(--p-glass-border);
+  --color-border-subtle: rgba(255, 255, 255, 0.03);
+  --color-border-glow: rgba(255, 255, 255, 0.1);
+
+  --font-heading: var(--p-font-heading);
+  --font-body: var(--p-font-body);
+  --font-mono: var(--p-font-mono);
+  --font-data: var(--p-font-data);
+
+  /* ═══════════════════════════════════════════════════════════════
+     LAYER 3: COMPONENT TOKENS — Per-component overrides
+     ═══════════════════════════════════════════════════════════════ */
+
+  --nav-bg: var(--p-glass-bg);
+  --nav-border: 1px solid var(--p-glass-border);
+  --nav-height: 70px;
+  --nav-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+
+  --panel-bg: var(--p-glass-card-bg);
+  --panel-blur: blur(24px);
+  --panel-border: 1px solid var(--p-glass-border);
+  --panel-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  --panel-radius: var(--p-radius-lg);
+
+  --btn-bg: var(--p-white);
+  --btn-border: var(--p-white);
+  --btn-text: var(--p-black);
+  --btn-hover-bg: var(--p-gray-200);
+  --btn-hover-shadow: none;
+
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.1);
+  --input-focus-border: var(--color-primary);
+  --input-focus-glow: none;
+
+  --insight-border-info: var(--color-primary);
+  --insight-border-warning: var(--color-danger);
+  --insight-border-success: var(--color-success);
+  --insight-border-suggestion: var(--color-accent);
+
+  --tool-btn-size: 36px;
+  --tool-btn-radius: var(--p-radius-md);
+  --tool-btn-hover-scale: 1.05;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--p-text-base);
+  line-height: 1.5;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--color-bg);
+  z-index: -2;
+}
+
+#app-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+#canvas-container {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 1;
+}
+
+#hud-layer {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: var(--p-space-xl);
+  transition: padding var(--p-duration-slow) var(--p-ease-out);
+}
+
+#hud-layer.focus-mode {
+  padding: 0 !important;
+}
+
+.interactive {
+  pointer-events: auto;
+}
+
+/* HOLO PANEL — Unified glassmorphic container */
+.holo-panel {
+  background: var(--panel-bg);
+  backdrop-filter: var(--panel-blur);
+  -webkit-backdrop-filter: var(--panel-blur);
+  border: var(--panel-border);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Corner accents (refined) */
+.corner-tl, .corner-tr, .corner-bl, .corner-br {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-color: var(--color-primary);
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.5;
+}
+.corner-tl { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.corner-tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.corner-bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.corner-br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+/* HEADINGS — Refined with semantic tokens */
+h1, h2, h3, h4, .brand-text {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+  text-shadow: none;
+  font-weight: 700;
+}
+
+/* BUTTONS — Token-driven */
+.btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--btn-text);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-size: var(--p-text-xs);
+  letter-spacing: 1px;
+  padding: var(--p-space-sm) var(--p-space-lg);
+  cursor: pointer;
+  border-radius: var(--p-radius-sm);
+  transition: all var(--p-duration-fast) ease;
+}
+
+.btn:hover {
+  background: var(--btn-hover-bg);
+  box-shadow: var(--btn-hover-shadow);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL MICRO-ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideRight {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+@keyframes drawLine {
+  from { stroke-dashoffset: 200; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes subtleBreathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0); }
+  50%      { box-shadow: 0 0 12px 2px rgba(0, 212, 255, 0.08); }
+}
+
+/* SVG Icon base class */
+.icon-svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.icon-svg.glow {
+  filter: drop-shadow(0 0 3px var(--color-primary-glow));
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.15);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.3);
+}

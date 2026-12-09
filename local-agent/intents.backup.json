@@ -1,0 +1,132 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "hey there",
+        "what's up",
+        "yo"
+      ],
+      "responses": [
+        "Hello! How can I help?",
+        "Hey! What do you need?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "see you",
+        "goodbye",
+        "quit",
+        "exit",
+        "later",
+        "i'm done",
+        "2x2=4"
+      ],
+      "responses": [
+        "Goodbye!",
+        "See you later!"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "appreciate it",
+        "cheers",
+        "thx"
+      ],
+      "responses": [
+        "Happy to help!",
+        "Anytime!"
+      ]
+    },
+    {
+      "tag": "time",
+      "patterns": [
+        "what time is it",
+        "tell me the time",
+        "current time",
+        "time now",
+        "what's the date",
+        "today's date",
+        "Hello I am Shaurya"
+      ],
+      "responses": [
+        "{tool}"
+      ],
+      "tool": "time"
+    },
+    {
+      "tag": "math",
+      "patterns": [
+        "calculate 2 + 2",
+        "what is 5 * 7",
+        "compute 10 / 4",
+        "solve 3 - 1",
+        "math 8 * 9",
+        "what's 12 + 30"
+      ],
+      "responses": [
+        "The answer is {tool}"
+      ],
+      "tool": "calculator"
+    },
+    {
+      "tag": "remember",
+      "patterns": [
+        "remember that my name is sam",
+        "remember i like pizza",
+        "note that the meeting is friday",
+        "save this note",
+        "remember this"
+      ],
+      "responses": [
+        "Got it, I'll remember: {tool}"
+      ],
+      "tool": "remember"
+    },
+    {
+      "tag": "recall",
+      "patterns": [
+        "what did i tell you",
+        "what do you remember",
+        "show my notes",
+        "recall my notes",
+        "list notes"
+      ],
+      "responses": [
+        "Here's what I remember: {tool}"
+      ],
+      "tool": "recall"
+    },
+    {
+      "tag": "identity",
+      "patterns": [
+        "who are you",
+        "what are you",
+        "what's your name",
+        "are you a bot",
+        "what can you do"
+      ],
+      "responses": [
+        "I'm a tiny local AI agent you trained yourself. I can chat, do math, tell time, and remember notes."
+      ]
+    },
+    {
+      "tag": "remeber",
+      "patterns": [
+        "1+1=2"
+      ],
+      "responses": [
+        "math"
+      ]
+    }
+  ]
+}

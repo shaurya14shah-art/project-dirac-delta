@@ -1,0 +1,70 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "start",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "mozzarela",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/shauryashah/AG/Project Mozzarela/game",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5199",
+        "--strictPort"
+      ],
+      "port": 5199,
+      "autoPort": false
+    },
+    {
+      "name": "ronin",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/shauryashah/AG/Games/client",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5233",
+        "--strictPort"
+      ],
+      "port": 5233,
+      "autoPort": false
+    },
+    {
+      "name": "deep-space",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/shauryashah/AG/project-dirac-delta/deep-space",
+        "run",
+        "dev"
+      ],
+      "port": 5240,
+      "autoPort": false
+    },
+    {
+      "name": "branchpoint",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/shauryashah/AG/project-dirac-delta/branchpoint",
+        "run",
+        "dev"
+      ],
+      "port": 5250,
+      "autoPort": false
+    }
+  ]
+}

@@ -1,0 +1,1089 @@
+/* AGENT FORGE stylesheet, scoped to #dirac-mode.
+   Ported verbatim and machine-prefixed: the editor keeps its own look
+   entirely, while Epsilon mode is left untouched by it. */
+/* ───────────────────────────────────────────────────────────────
+   AGENT FORGE — interface
+
+   Design position: the hologram is the only saturated thing on screen.
+   The interface is a quiet, dense instrument that gets out of its way.
+
+     · Achromatic UI. Colour carries meaning (ok / caution / fault) or
+       marks the one active control — never decoration.
+     · Hierarchy from size, weight and contrast. Not from glow.
+     · Sans for language, tabular mono for numbers. Uppercase tracking
+       is reserved for small section labels, never body text.
+     · No chrome that doesn't inform. Perspective is used only where it
+       carries spatial meaning.
+   ─────────────────────────────────────────────────────────────── */
+
+#dirac-mode {
+  /* Surfaces — warm-neutral, so the cyan hologram reads as the only hue */
+  --bg:        #07090c;
+  --scrim:     rgba(11, 18, 24, 0.80);
+  --raised:    rgba(30, 33, 38, 0.9);
+  --hairline:  rgba(255, 255, 255, 0.09);
+  --hairline-2:rgba(255, 255, 255, 0.16);
+  /* Edge-light on projected surfaces. Chrome only — never text. */
+  --edge:      rgba(94, 198, 246, 0.30);
+  --edge-2:    rgba(122, 224, 255, 0.55);
+
+  /* Text */
+  --t0: #eceef1;   /* primary values */
+  --t1: #9aa1a9;   /* secondary */
+  --t2: #666d75;   /* labels */
+  --t3: #464c53;   /* faint */
+
+  /* State — the only colour in the interface */
+  --ok:   #5fd39a;
+  --warn: #e8b04b;
+  --bad:  #ef6f6a;
+  --live: #7fd4ff;   /* echoes the hologram; used only for the active point */
+
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --r: 3px;
+}
+
+#dirac-mode * { box-sizing: border-box; }
+
+#dirac-mode, #dirac-mode {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--t0);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#dirac-mode #gl-root, #dirac-mode #css-root, #dirac-mode #hand-overlay {
+  position: fixed;
+  inset: 0;
+}
+#dirac-mode #gl-root { z-index: 1; }
+#dirac-mode #hand-overlay { z-index: 2; pointer-events: none; display: none; }
+#dirac-mode #css-root { z-index: 3; pointer-events: none; transform-style: preserve-3d; }
+
+/* ── Panels ─────────────────────────────────────────────────── */
+
+/* Panels are sheets of lit glass standing in the volume. The chrome is
+   holographic — edge-lit borders, a bright top rule, corner ticks — and the
+   content inside stays achromatic and dense. That split is the whole idea:
+   the frame belongs to the projection, the data belongs to the engineer. */
+#dirac-mode .panel {
+  pointer-events: auto;
+  width: 306px;
+  background:
+    linear-gradient(180deg, rgba(28, 62, 82, 0.30) 0%, rgba(10, 16, 22, 0.06) 42%),
+    var(--scrim);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  backdrop-filter: blur(16px) saturate(1.05);
+  box-shadow:
+    0 22px 60px -20px rgba(0, 0, 0, 0.92),
+    0 0 22px -6px rgba(60, 190, 255, 0.16),
+    inset 0 1px 0 rgba(150, 232, 255, 0.20);
+  user-select: none;
+  overflow: hidden;
+  /* Panels are yawed in 3D — keep their raster crisp on the far edge. */
+  backface-visibility: hidden;
+  /* `backwards`, not `both`. A filling animation keeps asserting its end
+     state, and animations outrank normal declarations in the cascade — with
+     `both` this rule permanently pinned opacity to 1 and focus mode could
+     never fade a panel out. `backwards` gives the entry fade and then
+     releases the property. */
+  animation: panel-in 300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+#dirac-mode .panel.wide { width: 468px; }
+#dirac-mode .panel.small { width: 258px; }
+
+/* Emitter rule: the bright line every projected surface starts from. */
+#dirac-mode .panel::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent, rgba(122, 224, 255, 0.75) 18%, rgba(122, 224, 255, 0.75) 82%, transparent);
+  pointer-events: none;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#dirac-mode .panel-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px 8px;
+  border-bottom: 1px solid var(--edge);
+  background: linear-gradient(180deg, rgba(46, 120, 156, 0.16), transparent);
+}
+/* Registration tick — reads as alignment hardware, not ornament. */
+#dirac-mode .panel-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 34px;
+  height: 1px;
+  background: var(--live);
+  opacity: 0.85;
+}
+#dirac-mode .panel-head.draggable { cursor: grab; touch-action: none; }
+#dirac-mode .panel-head.draggable:active { cursor: grabbing; }
+#dirac-mode .panel.dragging {
+  /* Lift off the arc while moving so it's unambiguous which panel has focus. */
+  box-shadow:
+    0 34px 80px -22px rgba(0, 0, 0, 0.95),
+    0 0 34px -4px rgba(60, 190, 255, 0.34),
+    inset 0 1px 0 rgba(150, 232, 255, 0.28);
+  border-color: var(--edge-2);
+}
+#dirac-mode .panel-head .glyph { display: none; }      /* decorative — removed */
+#dirac-mode .panel-head .ttl {
+  font-size: 12px;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+  color: var(--t0);
+}
+#dirac-mode .panel-head .spacer { flex: 1; }
+#dirac-mode .panel-head .id {
+  font: 400 10px/1 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--t2);
+  padding: 2px 5px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+}
+
+#dirac-mode .panel-body { padding: 10px 12px 12px; }
+#dirac-mode .panel-body.scroll {
+  /* Full-height column. `.short` leaves room for the gesture deck below. */
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-2) transparent;
+}
+/* The right column shares its space with the gesture deck, which is compact
+   until the camera is live and then needs room for the preview. */
+#dirac-mode .panel-body.scroll.short { max-height: calc(100vh - 290px); }
+body.hands-live #dirac-mode .panel-body.scroll.short { max-height: calc(100vh - 530px); }
+#dirac-mode .panel-body.scroll::-webkit-scrollbar { width: 8px; }
+#dirac-mode .panel-body.scroll::-webkit-scrollbar-thumb {
+  background: var(--hairline-2);
+  border-radius: 4px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* ── Section labels ─────────────────────────────────────────── */
+
+#dirac-mode .sect {
+  margin: 15px 0 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+#dirac-mode .sect:first-child { margin-top: 2px; }
+
+/* ── Rows ───────────────────────────────────────────────────── */
+
+#dirac-mode .row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+  font-size: 12px;
+}
+#dirac-mode .row .k { color: var(--t2); }
+#dirac-mode .row .v {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--t0);
+  font-size: 11.5px;
+}
+#dirac-mode .row .v .u { color: var(--t3); margin-left: 3px; font-size: 10px; }
+#dirac-mode .row .v.ok { color: var(--ok); }
+#dirac-mode .row .v.warn { color: var(--warn); }
+#dirac-mode .row .v.bad { color: var(--bad); }
+
+/* Hero figures — the two numbers you actually steer by */
+#dirac-mode .hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 2px 0 4px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+#dirac-mode .hero > div { background: rgba(12, 14, 16, 0.6); padding: 9px 11px 10px; }
+#dirac-mode .hero .h-label {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+#dirac-mode .hero .h-value {
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 21px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--t0);
+}
+#dirac-mode .hero .h-value .u { font-size: 11px; color: var(--t2); margin-left: 3px; }
+#dirac-mode .hero .h-sub {
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--t2);
+}
+
+/* ── Charts ─────────────────────────────────────────────────── */
+
+#dirac-mode .chart-host { margin: 4px 0 2px; }
+#dirac-mode .chart { display: block; width: 100%; height: 84px; overflow: visible; }
+#dirac-mode .chart-contour { height: 74px; }
+
+#dirac-mode .chart-grid line { stroke: var(--hairline); stroke-width: 0.25; }
+#dirac-mode .chart-axis { stroke: var(--hairline-2); stroke-width: 0.3; stroke-dasharray: 1.5 1.5; }
+#dirac-mode .chart-line { fill: none; stroke: var(--t0); stroke-width: 0.9; vector-effect: non-scaling-stroke; }
+#dirac-mode .chart-line-2 { fill: none; stroke: var(--t3); stroke-width: 0.7; stroke-dasharray: 2 1.6; vector-effect: non-scaling-stroke; }
+#dirac-mode .chart-area { fill: rgba(255, 255, 255, 0.05); stroke: none; }
+#dirac-mode .chart-band-bad { fill: rgba(239, 111, 106, 0.13); }
+#dirac-mode .chart-marker { stroke: var(--t3); stroke-width: 0.4; stroke-dasharray: 1.2 1.2; }
+#dirac-mode .chart-now { stroke: var(--live); stroke-width: 0.6; }
+#dirac-mode .chart-dot { fill: var(--live); stroke: var(--bg); stroke-width: 0.5; }
+#dirac-mode .chart-wall { fill: none; stroke: var(--t1); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+#dirac-mode .chart-wall-fill { fill: rgba(255, 255, 255, 0.06); stroke: none; }
+
+#dirac-mode .chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 3px;
+  font-size: 9.5px;
+  color: var(--t3);
+}
+#dirac-mode .chart-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 1px;
+  margin-right: 4px;
+  vertical-align: middle;
+  background: var(--t0);
+}
+#dirac-mode .chart-legend i.k-isp { background: var(--t3); }
+#dirac-mode .chart-legend .chart-x {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+}
+#dirac-mode .chart-legend .chart-x b { font-weight: 400; }
+
+/* ── Meters ─────────────────────────────────────────────────── */
+
+#dirac-mode .meter { margin: 7px 0 0; }
+#dirac-mode .meter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+}
+#dirac-mode .meter-label { color: var(--t2); }
+#dirac-mode .meter-value {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--t1);
+}
+#dirac-mode .meter-track {
+  position: relative;
+  height: 4px;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+#dirac-mode .meter-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  background: var(--t1);
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+#dirac-mode .meter-threshold {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 1px;
+  background: var(--hairline-2);
+}
+#dirac-mode .meter[data-state='warn'] .meter-fill { background: var(--warn); }
+#dirac-mode .meter[data-state='warn'] .meter-value { color: var(--warn); }
+#dirac-mode .meter[data-state='bad'] .meter-fill { background: var(--bad); }
+#dirac-mode .meter[data-state='bad'] .meter-value { color: var(--bad); }
+
+/* ── Flags ──────────────────────────────────────────────────── */
+
+#dirac-mode .flags { display: flex; flex-direction: column; gap: 6px; }
+#dirac-mode .flag {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 7px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--t1);
+}
+#dirac-mode .flag::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--t3);
+}
+#dirac-mode .flag.ok::before { background: var(--ok); }
+#dirac-mode .flag.warn::before { background: var(--warn); }
+#dirac-mode .flag.bad::before { background: var(--bad); }
+#dirac-mode .flag.bad { color: var(--t0); }
+
+/* ── Controls ───────────────────────────────────────────────── */
+
+#dirac-mode .ctl { padding: 6px 0 2px; }
+#dirac-mode .ctl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+#dirac-mode .ctl-top label { font-size: 11.5px; color: var(--t1); cursor: default; }
+#dirac-mode .ctl-top output {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--t0);
+}
+#dirac-mode .ctl-top output .u { color: var(--t3); font-size: 10px; margin-left: 2px; }
+
+#dirac-mode input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  background: transparent;
+  cursor: grab;
+  margin: 0;
+  display: block;
+}
+#dirac-mode input[type='range']:active { cursor: grabbing; }
+#dirac-mode input[type='range']::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+#dirac-mode input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--t0);
+  border: 0;
+  transition: transform 120ms ease;
+}
+#dirac-mode input[type='range']:hover::-webkit-slider-thumb { transform: scale(1.12); }
+#dirac-mode input[type='range']::-moz-range-track { height: 2px; border-radius: 1px; background: rgba(255,255,255,0.14); }
+#dirac-mode input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--t0); }
+
+/* Segmented controls replace the chip soup */
+#dirac-mode .seg {
+  display: flex;
+  padding: 2px;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.045);
+  border-radius: var(--r);
+}
+#dirac-mode .seg button {
+  flex: 1;
+  padding: 5px 6px;
+  font: inherit;
+  font-size: 11px;
+  color: var(--t2);
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+#dirac-mode .seg button:hover { color: var(--t0); }
+#dirac-mode .seg button[aria-pressed='true'] {
+  color: #0c0e10;
+  background: var(--t0);
+}
+
+#dirac-mode .stack { display: flex; flex-direction: column; gap: 4px; }
+#dirac-mode .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+
+#dirac-mode .btn {
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--t1);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r);
+  cursor: pointer;
+  text-align: left;
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+#dirac-mode .btn:hover { color: var(--t0); background: rgba(255, 255, 255, 0.09); border-color: var(--hairline-2); }
+#dirac-mode .btn[aria-pressed='true'] { color: #0c0e10; background: var(--t0); border-color: var(--t0); }
+#dirac-mode .btn .btn-sub { display: block; font-size: 10px; color: var(--t3); margin-top: 1px; }
+#dirac-mode .btn[aria-pressed='true'] .btn-sub { color: rgba(12, 14, 16, 0.6); }
+#dirac-mode .btn.primary { color: var(--t0); background: rgba(255, 255, 255, 0.11); text-align: center; }
+#dirac-mode .btn.primary:hover { background: rgba(255, 255, 255, 0.17); }
+
+#dirac-mode .note { color: var(--t2); font-size: 11.5px; line-height: 1.5; }
+#dirac-mode .note b { color: var(--t1); font-weight: 500; }
+
+#dirac-mode .btn.danger { color: var(--bad); }
+#dirac-mode .btn.danger:hover { color: #fff; background: rgba(239, 111, 106, 0.22); border-color: rgba(239, 111, 106, 0.5); }
+
+/* ── Custom parts ───────────────────────────────────────────── */
+
+#dirac-mode .part-list { display: flex; flex-direction: column; gap: 3px; }
+#dirac-mode .part-empty { padding: 2px 0 4px; }
+
+#dirac-mode .part-row {
+  display: grid;
+  grid-template-columns: 7px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+  text-align: left;
+  color: var(--t1);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+#dirac-mode .part-row:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--hairline); }
+#dirac-mode .part-row[aria-pressed='true'] { border-color: var(--hairline-2); background: rgba(255, 255, 255, 0.09); }
+
+#dirac-mode .part-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--t3);
+}
+#dirac-mode .part-dot.ok { background: var(--ok); }
+#dirac-mode .part-dot.warn { background: var(--warn); }
+#dirac-mode .part-dot.bad { background: var(--bad); }
+
+#dirac-mode .part-text { display: flex; flex-direction: column; min-width: 0; }
+#dirac-mode .part-text b { font-size: 11.5px; font-weight: 500; color: var(--t0); }
+#dirac-mode .part-text span {
+  font-size: 10px;
+  color: var(--t3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#dirac-mode .part-val {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  color: var(--t2);
+  white-space: nowrap;
+}
+
+#dirac-mode .new-part { width: 100%; margin-top: 5px; }
+
+#dirac-mode .part-breakdown { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+#dirac-mode .part-chip {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0 3px 9px;
+  font-size: 11px;
+  color: var(--t1);
+  border-left: 1px solid var(--t3);
+}
+#dirac-mode .part-chip.ok { border-left-color: var(--ok); }
+#dirac-mode .part-chip.warn { border-left-color: var(--warn); }
+#dirac-mode .part-chip.bad { border-left-color: var(--bad); }
+#dirac-mode .part-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dirac-mode .part-chip-val {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  color: var(--t2);
+  white-space: nowrap;
+}
+
+/* ── Part editor ────────────────────────────────────────────── */
+
+#dirac-mode .field { padding: 2px 0 4px; }
+#dirac-mode .field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+#dirac-mode .field input {
+  width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--t0);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r);
+  outline: none;
+  pointer-events: auto;
+}
+#dirac-mode .field input:focus { border-color: var(--hairline-2); background: rgba(255, 255, 255, 0.08); }
+
+/* The editor is the only panel that shares a horizontal band with the
+   command console, so it stops above it rather than running underneath. */
+#dirac-mode .panel-body.scroll.editor-body { max-height: calc(100vh - 410px); }
+
+/* A custom part's inspector carries its whole duty check — a dozen rows for a
+   strut ring. It scrolls rather than growing taller than the viewport. */
+#dirac-mode .panel.small .panel-body {
+  max-height: calc(100vh - 240px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-2) transparent;
+}
+
+/* ── Sketch pad ─────────────────────────────────────────────── */
+
+#dirac-mode .sketch-hint { margin-bottom: 8px; font-size: 10.5px; line-height: 1.45; }
+#dirac-mode .sketch-wrap {
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #0b1218;
+}
+#dirac-mode .sketch-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+#dirac-mode .sketch-tools { margin-top: 7px; }
+#dirac-mode .sketch-tools .btn { text-align: center; }
+#dirac-mode .sketch-name { margin-top: 8px; }
+#dirac-mode .sketch-status { margin-top: 8px; min-height: 15px; font-size: 11px; line-height: 1.45; }
+#dirac-mode .sketch-status.ok { color: var(--ok); }
+#dirac-mode .sketch-status.warn { color: var(--warn); }
+#dirac-mode .sketch-status.bad { color: var(--bad); }
+
+#dirac-mode .sketch-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 8px;
+}
+#dirac-mode .sketch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px;
+  font: inherit;
+  text-align: left;
+  color: var(--t1);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+#dirac-mode .sketch-card:hover:not(:disabled) { background: rgba(255, 255, 255, 0.09); border-color: var(--edge); }
+#dirac-mode .sketch-card:disabled { opacity: 0.5; cursor: progress; }
+#dirac-mode .sketch-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.4);
+}
+#dirac-mode .sketch-card span {
+  font-size: 10.5px;
+  color: var(--t0);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#dirac-mode .sketch-card em { font-size: 9.5px; font-style: normal; color: var(--t3); }
+#dirac-mode .sketch-thumb-none {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: rgba(94, 198, 246, 0.08);
+  border: 1px dashed var(--edge);
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--t2);
+}
+
+#dirac-mode .editor-note { margin-top: 5px; font-size: 10.5px; line-height: 1.45; color: var(--t3); }
+#dirac-mode .editor-advice { margin-top: 8px; }
+#dirac-mode .editor-actions { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+#dirac-mode .editor-actions .btn { text-align: center; }
+#dirac-mode .stat-rows { margin-top: 6px; }
+
+/* ── Console ────────────────────────────────────────────────── */
+
+#dirac-mode .console-log {
+  /* The console sits under the projection. Every pixel it doesn't use is
+     nozzle the operator can see. */
+  height: 104px;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-2) transparent;
+  font-size: 12px;
+}
+#dirac-mode .console-log::-webkit-scrollbar { width: 8px; }
+#dirac-mode .console-log::-webkit-scrollbar-thumb {
+  background: var(--hairline-2);
+  border-radius: 4px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+#dirac-mode .line {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 9px;
+  padding: 3px 0;
+  animation: line-in 180ms ease both;
+}
+@keyframes line-in { from { opacity: 0; } to { opacity: 1; } }
+#dirac-mode .line .who {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t3);
+  padding-top: 1px;
+}
+#dirac-mode .line .msg { color: var(--t1); }
+#dirac-mode .line.agent .msg { color: var(--t0); }
+#dirac-mode .line.tool {
+  grid-template-columns: 46px 1fr;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--t2);
+}
+#dirac-mode .line.tool .op { color: var(--t1); }
+#dirac-mode .line.err .msg { color: var(--bad); }
+#dirac-mode .line.sys .msg { color: var(--t2); font-size: 11.5px; }
+
+#dirac-mode .console-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--hairline);
+}
+#dirac-mode .console-input .caret { color: var(--t3); font-family: var(--mono); font-size: 12px; }
+
+/* Names the component "this" refers to, so the pronoun has a visible referent. */
+#dirac-mode .console-focus {
+  flex: none;
+  max-width: 190px;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  color: var(--live);
+  background: rgba(127, 212, 255, 0.1);
+  border: 1px solid rgba(127, 212, 255, 0.3);
+  border-radius: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#dirac-mode .console-input input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--t0);
+  font: inherit;
+  font-size: 12.5px;
+  caret-color: var(--live);
+  pointer-events: auto;
+}
+#dirac-mode .console-input input::placeholder { color: var(--t3); }
+#dirac-mode .console-input input:disabled { color: var(--t2); }
+
+#dirac-mode .thinking { display: inline-flex; gap: 3px; align-items: center; height: 17px; }
+#dirac-mode .thinking i {
+  width: 3px; height: 3px; border-radius: 50%; background: var(--t2);
+  animation: pulse 1.05s infinite ease-in-out;
+}
+#dirac-mode .thinking i:nth-child(2) { animation-delay: 0.15s; }
+#dirac-mode .thinking i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pulse { 0%, 65%, 100% { opacity: 0.25; } 32% { opacity: 1; } }
+
+/* ── Status rail ────────────────────────────────────────────── */
+
+#dirac-mode #frame {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+#dirac-mode #frame .c { display: none; }              /* corner brackets — removed */
+
+#dirac-mode .rail {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  color: var(--t2);
+}
+#dirac-mode .rail-top { top: 16px; }
+#dirac-mode .rail-bottom { bottom: 15px; }
+#dirac-mode .rail .tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--t0);
+}
+#dirac-mode .rail .dot { display: none; }
+#dirac-mode .rail .meta { font-family: var(--mono); font-size: 10.5px; color: var(--t2); }
+#dirac-mode .rail .hint {
+  margin-left: auto;
+  display: flex;
+  gap: 13px;
+  font-size: 10.5px;
+  color: var(--t3);
+}
+#dirac-mode .rail .hint span { white-space: nowrap; }
+#dirac-mode .rail .hint b {
+  font-weight: 500;
+  color: var(--t2);
+  font-family: var(--mono);
+  margin-right: 3px;
+}
+
+#dirac-mode .badge {
+  padding: 2px 7px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  color: var(--t2);
+}
+#dirac-mode .badge.online { color: var(--ok); border-color: rgba(95, 211, 154, 0.35); }
+#dirac-mode .badge.offline { color: var(--t2); }
+#dirac-mode .badge.error { color: var(--bad); border-color: rgba(239, 111, 106, 0.4); }
+
+/* ── Gesture deck ───────────────────────────────────────────── */
+
+#dirac-mode .deck {
+  position: fixed;
+  right: 22px;
+  bottom: 44px;
+  z-index: 4;
+  width: 204px;
+  padding-bottom: 10px;
+  background: var(--scrim);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r);
+  backdrop-filter: blur(14px) saturate(0.9);
+  box-shadow: 0 18px 48px -18px rgba(0, 0, 0, 0.9);
+  pointer-events: auto;
+}
+#dirac-mode .deck-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px 7px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 11.5px;
+  font-weight: 560;
+  color: var(--t0);
+}
+#dirac-mode .deck-head .glyph { display: none; }
+#dirac-mode .deck-head .spacer { flex: 1; }
+#dirac-mode .deck-state { font: 400 9.5px/1 var(--mono); letter-spacing: 0.06em; color: var(--t3); }
+#dirac-mode .deck-state[data-kind='starting'] { color: var(--warn); }
+#dirac-mode .deck-state[data-kind='live'] { color: var(--ok); }
+#dirac-mode .deck-state[data-kind='error'] { color: var(--bad); }
+
+#dirac-mode .deck-view {
+  position: relative;
+  margin: 10px 11px;
+  aspect-ratio: 4 / 3;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  overflow: hidden;
+}
+#dirac-mode .deck-view video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.34;
+  filter: grayscale(1) contrast(1.15);
+}
+#dirac-mode .deck-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#dirac-mode .deck-mode {
+  position: absolute;
+  left: 6px;
+  bottom: 5px;
+  padding: 2px 5px;
+  font: 400 9.5px/1 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--t1);
+  background: rgba(0, 0, 0, 0.62);
+  border-radius: 2px;
+}
+#dirac-mode .deck-mode[data-mode='explode'], #dirac-mode .deck-mode[data-mode='grab'] { color: var(--live); }
+#dirac-mode .deck-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--t3);
+}
+
+#dirac-mode .deck-actions { display: flex; gap: 5px; margin: 10px 11px 0; }
+#dirac-mode .deck-actions .btn { flex: 1; text-align: center; }
+
+#dirac-mode .deck-tune { margin: 9px 11px 0; padding-top: 8px; border-top: 1px solid var(--hairline); }
+#dirac-mode .deck-tune .ctl-top label { font-size: 11px; }
+
+#dirac-mode .deck-legend {
+  margin: 10px 11px 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 10px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--t2);
+}
+#dirac-mode .deck-legend div { display: flex; gap: 5px; align-items: baseline; }
+#dirac-mode .deck-legend b { font-weight: 400; font-size: 12px; color: var(--t1); }
+
+/* Collapsed until the camera is live — a disabled feature shouldn't hold
+   370px of the right column hostage. */
+#dirac-mode .deck:not(.live) .deck-view, #dirac-mode .deck:not(.live) .deck-tune, #dirac-mode .deck:not(.live) .deck-legend { display: none; }
+
+/* ── Gesture reticle ────────────────────────────────────────── */
+
+#dirac-mode .reticle {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 5;
+  width: 40px; height: 40px;
+  pointer-events: none;
+  --dwell: 0;
+}
+#dirac-mode .reticle i, #dirac-mode .reticle b { position: absolute; inset: 0; border-radius: 50%; display: block; }
+#dirac-mode .reticle i { border: 1px solid rgba(255, 255, 255, 0.4); }
+#dirac-mode .reticle b {
+  border: 1.5px solid var(--live);
+  clip-path: inset(0 0 calc((1 - var(--dwell)) * 100%) 0);
+}
+#dirac-mode .reticle::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 2px; height: 2px;
+  margin: -1px 0 0 -1px;
+  border-radius: 50%;
+  background: var(--live);
+}
+#dirac-mode .reticle.locked i { animation: lock 320ms ease-out; }
+@keyframes lock { from { transform: scale(1); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+
+/* Names what the reticle is over, so you know what the dwell will select. */
+#dirac-mode .reticle-label {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 6px);
+  padding: 2px 6px;
+  font-size: 10.5px;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--t0);
+  background: rgba(12, 14, 16, 0.82);
+  border: 1px solid var(--hairline-2);
+  border-radius: 2px;
+}
+#dirac-mode .reticle-label:empty { display: none; }
+
+/* ── Component tooltip ──────────────────────────────────────── */
+
+#dirac-mode .tip {
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 3px 7px;
+  font-size: 11px;
+  color: var(--t0);
+  background: rgba(12, 14, 16, 0.86);
+  border: 1px solid var(--hairline-2);
+  border-radius: 2px;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Boot ───────────────────────────────────────────────────── */
+
+#dirac-mode #boot {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity 460ms ease, visibility 460ms;
+}
+#dirac-mode #boot.done { opacity: 0; visibility: hidden; }
+#dirac-mode .boot-inner { text-align: center; }
+#dirac-mode .boot-mark { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: var(--t0); }
+#dirac-mode .boot-sub { margin-top: 4px; font-size: 11px; color: var(--t3); }
+#dirac-mode .boot-bar {
+  width: 148px;
+  height: 1px;
+  margin: 16px auto 0;
+  background: var(--hairline);
+  overflow: hidden;
+}
+#dirac-mode .boot-bar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--t1);
+  transition: width 180ms linear;
+}
+#dirac-mode .boot-log { display: none; }               /* fake telemetry — removed */
+
+/* ── Focus mode ─────────────────────────────────────────────────
+   Tab cycles how much interface is in the way. Panels fade and recede
+   rather than vanishing, so the transition reads as glass being pushed
+   back into the volume instead of as a UI bug. Nothing here changes the
+   model or the solve — leaving focus mode restores exactly what was
+   there, which is what makes it safe to live in.                      */
+
+#dirac-mode .panel, #dirac-mode .deck, #dirac-mode #frame .rail {
+  transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* clear — bare hardware, but the agent and the status rail stay reachable */
+body[data-focus='clear'] #dirac-mode .panel:not(.wide), body[data-focus='clear'] #dirac-mode .deck {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* bare — the projection alone */
+body[data-focus='bare'] #dirac-mode .panel, body[data-focus='bare'] #dirac-mode .deck, body[data-focus='bare'] #dirac-mode #frame .rail-top, body[data-focus='bare'] #dirac-mode #frame .rail-bottom {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A single unobtrusive way back, so "bare" is never a trap. */
+#dirac-mode .focus-exit {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 6;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--t2);
+  background: rgba(10, 14, 18, 0.72);
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+body[data-focus='bare'] #dirac-mode .focus-exit, body[data-focus='clear'] #dirac-mode .focus-exit { opacity: 0.55; }
+body[data-focus='bare'] #dirac-mode .focus-exit:hover, body[data-focus='clear'] #dirac-mode .focus-exit:hover { opacity: 1; }
+
+/* AR mode: the room is live behind the glass, so lift panel contrast. */
+body.ar #dirac-mode .panel, body.ar #dirac-mode .deck { background: rgba(12, 14, 16, 0.9); }
+body.ar #dirac-mode .rail .hint { opacity: 0.6; }
+
+/* ── Epsilon terminal inside the forge console ─────────────────────────────
+   The panel is the forge's; the terminal in it is Epsilon's. These few rules
+   are the join: a microphone button on the input row, and an anchor for the
+   "/" command palette so it opens against the caret rather than the page. */
+#dirac-mode .console-input { position: relative; }
+#dirac-mode .console-input .mic-btn {
+  flex: 0 0 auto;
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  margin-left: 8px;
+  color: #9aa1a9;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+#dirac-mode .console-input .mic-btn:hover {
+  color: #eceef1; border-color: rgba(122, 224, 255, 0.55);
+}
+/* Recording and transcribing use the same red the voice dots use, so the two
+   surfaces never disagree about whether the microphone is open. */
+#dirac-mode .console-input .mic-btn.listening {
+  color: #ff5470; border-color: rgba(255, 84, 112, 0.55);
+  box-shadow: 0 0 10px rgba(255, 84, 112, 0.22);
+}
+#dirac-mode .console-input .mic-btn.transcribing {
+  color: #ff8fa3; border-color: rgba(255, 84, 112, 0.3);
+}
+/* The palette is built by Epsilon's own CSS; it only needs to sit above the
+   input here rather than below it, since the console is anchored to the floor. */
+#dirac-mode .console-input .cmd-palette { bottom: calc(100% + 12px); }

@@ -1,0 +1,7 @@
+.venv/
+knowledge.db
+memory.json
+model.json
+model.npz
+profile.json
+vocab.json

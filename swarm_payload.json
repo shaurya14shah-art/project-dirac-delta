@@ -1,0 +1,505 @@
+{
+  "tool_call": "invoke_subagent",
+  "Subagents": [
+    {
+      "TypeName": "swarm-ui-ux-squad",
+      "Role": "UI_UX_Squad Specialist 1",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your UI_UX_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-ui-ux-squad",
+      "Role": "UI_UX_Squad Specialist 2",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your UI_UX_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-ui-ux-squad",
+      "Role": "UI_UX_Squad Specialist 3",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your UI_UX_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-ui-ux-squad",
+      "Role": "UI_UX_Squad Specialist 4",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your UI_UX_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-ui-ux-squad",
+      "Role": "UI_UX_Squad Specialist 5",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your UI_UX_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-ui-ux-squad",
+      "Role": "UI_UX_Squad Specialist 6",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your UI_UX_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-ui-ux-squad",
+      "Role": "UI_UX_Squad Specialist 7",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your UI_UX_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-ui-ux-squad",
+      "Role": "UI_UX_Squad Specialist 8",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your UI_UX_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-ui-ux-squad",
+      "Role": "UI_UX_Squad Specialist 9",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your UI_UX_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-ui-ux-squad",
+      "Role": "UI_UX_Squad Specialist 10",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your UI_UX_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 1",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 2",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 3",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 4",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 5",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 6",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 7",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 8",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 9",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 10",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 11",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 12",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 13",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 14",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 15",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 16",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 17",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 18",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 19",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-backend-api-squad",
+      "Role": "Backend_API_Squad Specialist 20",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Backend_API_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 1",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 2",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 3",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 4",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 5",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 6",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 7",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 8",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 9",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 10",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 11",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 12",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 13",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 14",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 15",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 16",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 17",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 18",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 19",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 20",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 21",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 22",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 23",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 24",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 25",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 26",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 27",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 28",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 29",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 30",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 31",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 32",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 33",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 34",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 35",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 36",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 37",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 38",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 39",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-micro-coder-squad",
+      "Role": "Micro_Coder_Squad Specialist 40",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Micro_Coder_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 1",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 2",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 3",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 4",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 5",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 6",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 7",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 8",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 9",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 10",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 11",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 12",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 13",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 14",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 15",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 16",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 17",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 18",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 19",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-testing-qa-squad",
+      "Role": "Testing_QA_Squad Specialist 20",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Testing_QA_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-security-audit-squad",
+      "Role": "Security_Audit_Squad Specialist 1",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Security_Audit_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-security-audit-squad",
+      "Role": "Security_Audit_Squad Specialist 2",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Security_Audit_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-security-audit-squad",
+      "Role": "Security_Audit_Squad Specialist 3",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Security_Audit_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-security-audit-squad",
+      "Role": "Security_Audit_Squad Specialist 4",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Security_Audit_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-security-audit-squad",
+      "Role": "Security_Audit_Squad Specialist 5",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Security_Audit_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-security-audit-squad",
+      "Role": "Security_Audit_Squad Specialist 6",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Security_Audit_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-security-audit-squad",
+      "Role": "Security_Audit_Squad Specialist 7",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Security_Audit_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-security-audit-squad",
+      "Role": "Security_Audit_Squad Specialist 8",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Security_Audit_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-security-audit-squad",
+      "Role": "Security_Audit_Squad Specialist 9",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Security_Audit_Squad responsibilities. Cross-check your work with the rest of your squad."
+    },
+    {
+      "TypeName": "swarm-security-audit-squad",
+      "Role": "Security_Audit_Squad Specialist 10",
+      "Prompt": "Task: Fix the webcam in project dirac delta of agent epsilon. Focus purely on your Security_Audit_Squad responsibilities. Cross-check your work with the rest of your squad."
+    }
+  ]
+}

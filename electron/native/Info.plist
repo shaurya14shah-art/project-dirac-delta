@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Embedded into the epsilon-listen executable with -sectcreate __TEXT __info_plist.
+
+  A bare Mach-O has no Info.plist, and TCC kills any process that touches the
+  microphone or speech recognition without one — the helper was dying instantly
+  with __TCC_CRASHING_DUE_TO_PRIVACY_VIOLATION__. These strings are what macOS
+  shows in the permission prompt, so they are written for the user, not for us.
+-->
+<plist version="1.0">
+  <dict>
+    <key>CFBundleIdentifier</key>
+    <string>com.epsilon.dirac-delta.listener</string>
+    <key>CFBundleName</key>
+    <string>Agent Epsilon Voice Listener</string>
+    <key>CFBundleDisplayName</key>
+    <string>Agent Epsilon Voice Listener</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Agent Epsilon listens for the phrase "Hey Epsilon activate" so you can talk to it hands-free.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Agent Epsilon recognises the phrase "Hey Epsilon activate" entirely on this Mac. No audio is sent anywhere.</string>
+  </dict>
+</plist>

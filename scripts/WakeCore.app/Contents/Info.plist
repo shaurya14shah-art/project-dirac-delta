@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key>
+    <string>WakeCore</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.epsilon.wake</string>
+    <key>CFBundleName</key>
+    <string>WakeCore</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>LSUIElement</key>
+    <true/> <!-- Hidden from Dock -->
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Agent Epsilon requires microphone access to detect claps and wake word activation.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Agent Epsilon requires speech recognition to verify your wake command.</string>
+</dict>
+</plist>

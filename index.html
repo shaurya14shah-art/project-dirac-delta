@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Epsilon | Sovereign Core v45.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;700&display=swap">
+    <!-- v30.0: Mathematical Logic Hub (KaTeX) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- v38.0: Markdown Logic (Marked) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three.module-Dr-fBLri.js">
+    <link rel="modulepreload" crossorigin href="./assets/EventBus-kYxSSFMZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/EpsilonBrain-D26RoBib.js">
+  </head>
+  <body>
+    <div id="app-container">
+      
+      <!-- v44.7: Live Diagnostics Sidebar (Global) -->
+      <div id="diagnostics-panel" class="diagnostics-panel">
+        <div class="diag-header">SYSTEM DIAGNOSTICS <span class="diag-status">LIVE</span></div>
+        <div class="diag-section">
+          <div class="diag-label">ACTIVE OBJECTIVE</div>
+          <div id="diag-active-prompt" class="diag-value objective">IDLE - AWAITING COMMAND</div>
+        </div>
+        <div class="diag-grid">
+          <div class="diag-item">
+            <div class="diag-label">LATENCY</div>
+            <div id="diag-latency" class="diag-value">-- ms</div>
+          </div>
+          <div class="diag-item">
+            <div class="diag-label">CPU</div>
+            <div id="diag-cpu" class="diag-value">--%</div>
+          </div>
+        </div>
+        <div id="diag-model-info" class="diag-section model-info">
+          <div class="diag-label">ACTIVE NEURAL CORE</div>
+          <div id="diag-active-model" class="diag-value model-name">Engine idle</div>
+          <div id="diag-available-models" class="diag-avail-list">—</div>
+          <div class="diag-picker">
+            <label for="diag-engine-select">Engine</label>
+            <select id="diag-engine-select" class="diag-select"></select>
+            <label for="diag-model-select">Model</label>
+            <select id="diag-model-select" class="diag-select"></select>
+            <div id="diag-engine-note" class="diag-note"></div>
+          </div>
+        </div>
+        <div class="diag-section history">
+          <div class="diag-header mini">THOUGHT STREAM <span id="diag-history-count" class="history-count">0/10</span></div>
+          <div id="diag-history-container" class="diag-history-feed">
+            <!-- Mirrored entries injected here -->
+          </div>
+        </div>
+        <div class="diag-footer">AGENT EPSILON v44.20 | SOVEREIGN CORE</div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- v44.1: EPSILON MODE — Original Focus-Mode Layout              -->
+      <!-- ============================================================ -->
+      <div id="epsilon-mode" class="app-mode active">
+        <!-- Neural Core Hub (Dead Center) -->
+        <div class="neural-core-hub">
+          <div class="lattice-container massive" id="epsilon-lattice"></div>
+          <div class="epsilon-voice-dots-overlay" id="epsilon-voice-dots"></div>
+        </div>
+
+        <!-- Terminals Container for Split-Pane -->
+        <div id="epsilon-terminals-container" style="display: flex; width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 10;">
+          
+          <div class="epsilon-terminal" id="epsilon-terminal-0" style="flex: 1; position: relative; display: flex; flex-direction: column;">
+            <!-- Hidden Chat History (Now flex-grow) -->
+            <div class="chat-history-container" id="chat-history-0" style="display:none; flex-grow: 1; overflow-y: auto; padding-bottom: 80px;"></div>
+
+            <!-- Floating Command Bar (Bottom Center) -->
+            <div class="epsilon-command-bar" id="command-bar-0">
+              <div class="mic-signal-container" id="mic-signal-container-0" style="position: absolute; top: -5px; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,0.05); overflow: hidden;">
+                <div class="mic-signal-meter" id="mic-signal-meter-0" style="width: 0%; height: 100%; background: #00ff88; transition: width 0.05s ease-out; opacity: 0;"></div>
+              </div>
+              <button class="mic-btn" id="btn-mic-0" title="Hold to speak">🎙</button>
+              <input type="text" class="cmd-input" id="chat-input-0" placeholder="Enter command or voice prompt..." />
+            </div>
+          </div>
+          
+        </div>
+
+        <!-- Mode Hint -->
+        <div class="epsilon-mode-hint">
+          Say <em>"Activate Sequence Dirac Delta"</em> for 3D workspace
+        </div>
+
+        <!-- Native Controls -->
+        <div class="native-window-controls epsilon-native" id="native-controls-epsilon" style="display: none;">
+          <button class="win-btn min" id="win-min-e" title="Minimize">─</button>
+          <button class="win-btn close" id="win-close-e" title="Close">✕</button>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- v44.0: DIRAC-DELTA MODE — 3D Aerospace Workspace            -->
+      <!-- ============================================================ -->
+      <div id="dirac-mode" class="app-mode">
+        <!-- ============================================================ -->
+        <!-- v46.20: the HOLOGRAM MODEL EDITOR, entire.                   -->
+        <!-- This is AGENT FORGE's own DOM, ids and all, so its interface -->
+        <!-- arrives whole rather than approximated. Epsilon keeps the    -->
+        <!-- console: the design agent behind it is Epsilon's engine, not -->
+        <!-- a second AI with a second bill.                              -->
+        <!-- ============================================================ -->
+        <div id="gl-root"></div>
+        <canvas id="hand-overlay"></canvas>
+        <div id="css-root"></div>
+
+        <div id="boot">
+          <div class="boot-inner">
+            <div class="boot-mark">Dirac-Delta</div>
+            <div class="boot-sub">Holographic model editor</div>
+            <div class="boot-bar"><i></i></div>
+          </div>
+        </div>
+
+        <div id="hand-deck" class="deck"></div>
+
+        <div id="frame" aria-hidden="true">
+          <div class="rail rail-top">
+            <span class="tag">Dirac-Delta</span>
+            <span class="meta" id="rail-assembly"></span>
+            <span class="meta" id="rail-mode"></span>
+          </div>
+          <div class="rail rail-bottom">
+            <span id="rail-ai" class="badge offline">Epsilon</span>
+            <span class="hint">
+              <span><b>drag</b> orbit</span>
+              <span><b>drag a part</b> pull apart</span>
+              <span><b>X</b> explode</span>
+              <span><b>C</b> section</span>
+              <span><b>space</b> fire</span>
+              <span><b>H</b> hands</span>
+              <span><b>Tab</b> hide panels</span>
+              <span><b>esc</b> back to Epsilon</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="focus-exit" id="focus-exit">Tab — restore panels</div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- EPSILON CANVAS: Artifact / Code Viewer (v44.18)              -->
+      <!-- ============================================================ -->
+      <div id="epsilon-canvas" class="holo-panel">
+        <div class="canvas-header">
+          <div class="canvas-title-group">
+            <span class="canvas-tag">ARTIFACT</span>
+            <h2 id="canvas-title">Untitled Intelligence</h2>
+          </div>
+          <div class="canvas-actions">
+            <button class="btn btn-low" id="btn-canvas-copy">Copy Code</button>
+            <button class="btn btn-low" id="btn-canvas-save">Download File</button>
+            <button class="btn" id="btn-canvas-pdf" style="border-color: #ff00ff; color: #ff00ff;">Export PDF</button>
+            <button class="btn-close" id="btn-canvas-close">×</button>
+          </div>
+        </div>
+        <div class="canvas-body" id="canvas-content">
+          <!-- Content injected here -->
+        </div>
+        <div class="canvas-footer">
+          <span class="neural-signature">AGENT EPSILON // SOVEREIGN CORE v44.20</span>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- SHARED: Startup Overlay                                       -->
+      <!-- ============================================================ -->
+      <div id="startup-screen" class="overlay-screen visible interactive">
+        <div class="init-dialog holo-panel">
+          <div class="startup-logo" style="width: 120px; height: 120px; margin: 0 auto 20px auto;">
+            <img src="./quotidian-logo.jpg" alt="Startup Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%;" />
+          </div>
+          <h2>Dirac-Delta</h2>
+          <div class="startup-sequence" id="startup-log">
+            <div class="log-line">> Initiating core systems...</div>
+            <div class="log-line">> Establishing Neural Multi-Pass...</div>
+          </div>
+          <div class="startup-status">
+            <span>VOCAL CORE: <span style="color: #00d4ff">STABLE</span></span>
+            <span style="margin-left: 15px;">LINK: <span style="color: #ff00ff">READY</span></span>
+          </div>
+          <div class="auth-box" id="auth-container" style="margin-top: 15px;">
+            <input type="password" id="passphrase-input" placeholder="Security Code..." style="width: 100%; height: 40px; background: rgba(0,0,0,0.5); border: 1px solid rgba(0,212,255,0.3); color: #00d4ff; text-align: center; font-family: 'Outfit'; border-radius: 4px;" />
+          </div>
+          <button class="btn" id="btn-start" style="width: 100%; margin-top: 20px;">Initialize Workspace</button>
+        </div>
+        <div class="scanline"></div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- MEMORY CORE POPUP (v44.20)                                   -->
+      <!-- ============================================================ -->
+      <div id="memory-core-popup" class="overlay-screen interactive" style="display: none; align-items: center; justify-content: center;">
+        <div class="cg-panel">
+          <div class="cg-titlebar">
+            <h2><span class="cg-tag">MEMORY CORE</span> Context &amp; file access</h2>
+            <div class="cg-actions">
+              <button class="cg-btn" id="btn-mem-clear" title="Forget everything recorded">Clear</button>
+              <button class="cg-btn cg-btn-x" id="btn-close-memory" title="Close (Esc)">×</button>
+            </div>
+          </div>
+          <div id="memory-graph-container"></div>
+        </div>
+      </div>
+        </div>
+      </div>
+
+    </div>
+      <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
